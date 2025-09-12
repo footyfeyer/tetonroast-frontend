@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Teton Roast Club</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Join Teton Roast Club, the subscription service from Essential Services Coffee. Enjoy flexible, flavorful coffee deliveries from the heart of the Tetons." />
+  <meta name="keywords" content="Teton Roast Club, coffee subscription, Essential Services Coffee, Tetons coffee, roast delivery" />
+  <meta name="author" content="Essential Services Coffee" />
+  <meta name="theme-color" content="#2b1d14" />
+
+  <style>
+    /* ---------- Theme (safe to keep global) ---------- */
+    :root{
+      --bg: #22150f; --bg-2:#2b1d14; --card:#3b271b; --edge:#4a3021;
+      --text:#f7efe8; --muted:#dbc8ba; --accent:#e07a41; --accent-2:#c85d26;
+      --ring: rgba(255,255,255,.12); --maxw: 58rem; --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    @media (prefers-color-scheme: light) {
+      :root{ --bg:#fff7ef; --bg-2:#f1e5da; --card:#ffffff; --edge:#efe2d6;
+        --text:#2b1d14; --muted:#4f3a2b; --accent:#8f3f1c; --accent-2:#6f2e11;
+        --ring: rgba(0,0,0,.08); --shadow: 0 10px 28px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6);
+      }
+    }
+
+    /* ---------- Base (no global resets that can affect navbar) ---------- */
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 50% -10%, var(--bg-2), transparent 70%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      line-height:1.6; letter-spacing:.2px;
+    }
+    #navbar-container { margin-bottom: 6px; }  /* spacing only */
+
+    /* ---------- Everything below is SCOPED to .trc ---------- */
+    .trc * { box-sizing: border-box; }
+    .trc a{ color:var(--accent); text-decoration: none; }
+    .trc a:hover{ text-decoration: underline; }
+
+    .trc .trc-container{
+      width:100%; max-width: var(--maxw);
+      margin-inline:auto;
+      padding-inline: clamp(16px, 3vw, 28px);
+    }
+
+    .trc .trc-hero{
+      position: relative;
+      padding: clamp(56px, 8vw, 96px) 0 24px;
+      background:
+        radial-gradient(800px 400px at 50% -20%, rgba(255,255,255,.06), transparent 70%),
+        linear-gradient(180deg, transparent, rgba(0,0,0,.05));
+    }
+    .trc .trc-eyebrow{
+      display:inline-block; font-size:.8rem; text-transform: uppercase; letter-spacing:.14em;
+      color: var(--muted); border:1px solid var(--ring); padding:.25rem .55rem;
+      border-radius:999px; margin-bottom:.75rem; background: rgba(0,0,0,.06); backdrop-filter: blur(2px);
+    }
+    .trc h1{
+      margin:0 0 .5rem; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.2; letter-spacing:.4px;
+    }
+    .trc .trc-hero p{
+      margin:0; max-width: 52ch; color: var(--muted);
+      font-size: clamp(1rem, 1.2vw, 1.1rem);
+    }
+
+    .trc main{ padding: 24px 0 56px; }
+    .trc .trc-stack{ display:grid; gap: 18px; }
+
+    .trc .trc-card{
+      position: relative;
+      padding: clamp(18px, 3vw, 26px);
+      background: linear-gradient(180deg, var(--card), color-mix(in hsl, var(--card) 85%, black 15%));
+      border: 1px solid var(--edge);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .trc .trc-card h2{
+      display:flex; align-items:center; gap:.6rem;
+      margin:0 0 .35rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height:1.25;
+    }
+    .trc .trc-pill{
+      width: 34px; height: 34px; border-radius: 50%;
+      display:grid; place-items:center; font-size:1.05rem;
+      background: linear-gradient(180deg, color-mix(in hsl, var(--accent) 75%, var(--accent-2) 25%), var(--accent-2));
+      border:1px solid rgba(0,0,0,.15);
+      box-shadow: 0 6px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .trc .trc-card p{ margin:.25rem 0 0; color: var(--muted); }
+    .trc .trc-card + .trc-card::before{
+      content:""; position:absolute; left:18px; right:18px; top:-9px;
+      height:1px; background: linear-gradient(90deg, transparent, var(--ring), transparent);
+    }
+
+    .trc .trc-cta{ margin-top: 18px; display:flex; flex-wrap: wrap; gap:10px; }
+    .trc .trc-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      padding:.7rem 1rem; border-radius: 12px; font-weight: 600;
+      border:1px solid color-mix(in hsl, var(--accent-2) 60%, black 10%);
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color:#fff; text-decoration:none;
+      box-shadow: 0 8px 20px rgba(200,93,38,.35);
+      transform: translateY(0);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .trc .trc-btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 26px rgba(200,93,38,.45); }
+    .trc .trc-btn:active{ transform: translateY(0); filter: brightness(.98); }
+    .trc .trc-btn--ghost{
+      background: transparent; color: var(--text); border: 1px solid var(--ring); box-shadow: none;
+    }
+    .trc .trc-btn--ghost:hover{ background: rgba(255,255,255,.05); }
+
+    .trc footer{
+      border-top:1px solid var(--edge);
+      margin-top: 24px; padding: 28px 0 56px;
+      color: var(--muted); font-size: .95rem;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.06));
+    }
+    .trc .powered-by{ margin:0 0 .25rem; }
+    .trc .small{ font-size:.9rem; opacity:.9; }
+  </style>
+</head>
+
+<body>
+  <!-- Your existing navbar mounts here; our styles won't touch it -->
+  <div id="navbar-container"></div>
+
+  <!-- Scoped page wrapper -->
+  <div class="trc">
+    <header class="trc-hero">
+      <div class="trc-container">
+        <span class="trc-eyebrow">About</span>
+        <h1>About Teton Roast Club</h1>
+        <p>
+          Teton Roast Club is the subscription engine behind Essential Services Coffee—a delivery service built for people with full, often unpredictable lives. Whether you're juggling work,
+          kids' sports, spontaneous road trips, or beer league hockey at Kotler Ice Arena, we know rigid routines rarely survive contact with reality. That’s why we made flexibility our
+          cornerstone. Our service bends to your schedule, not the other way around.
+        </p>
+        <div class="trc-cta">
+          <a href="/join.html" class="trc-btn">Join the Club</a>
+          <a href="/#roast-dates" class="trc-btn trc-btn--ghost">See Roast Dates</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="trc-container">
+      <div class="trc-stack">
+        <section class="trc-card">
+          <h2><span class="trc-pill" aria-hidden="true">☕</span> Coffee That Plays Nice with Chaos</h2>
+          <p>
+            You’re the boss. Adjust your delivery frequency whenever life throws a curveball. Pause your subscription while you chase powder or unplug in the desert. Or use your fulfillment
+            credits to snag a one-off roast on any of our regular roast dates. No hoops, no hassle—just coffee that shows up when and how you need it.
+          </p>
+        </section>
+
+        <section class="trc-card">
+          <h2><span class="trc-pill" aria-hidden="true">🏔️</span> Born in Alta, WY. Raised by the Tetons.</h2>
+          <p>
+            We were born in the heart of Teton Valley, where the weather changes hourly and plans are more like suggestions. The Tetons taught us discipline, adaptability, and how to pack
+            snacks for every occasion. So we built a service that reflects that spirit: seamless, flexible, and always caffeinated. Our mission? Deliver great coffee with zero drama, so
+            you can focus on the rest of your beautiful mess.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="trc-container">
+      <p class="powered-by">
+        Powered by <a href="https://essentialservices.coffee">Essential Services Coffee</a>
+      </p>
+      <p class="small">© 2025 Teton Roast Club. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- keep your existing JS -->
+  <script defer src="scripts/script.js"></script>
+</body>
+</html>
